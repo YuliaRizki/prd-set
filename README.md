@@ -21,7 +21,7 @@ The writing rules: plain words; every statement true and sourced; nothing invent
 The skill is a folder with a `SKILL.md`. Install it as a user-level skill so it works in every project:
 
 ```bash
-git clone <this repository's URL> ~/.claude/skills/prd-set
+git clone https://github.com/YuliaRizki/prd-set.git ~/.claude/skills/prd-set
 ```
 
 Or copy the folder by hand to `~/.claude/skills/prd-set/`. To use it in one project only, put it in that project's `.claude/skills/prd-set/` instead. Restart Claude Code, or start a new session, so it picks the skill up.
