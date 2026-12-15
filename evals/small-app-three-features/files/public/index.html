@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shelf Rooms</title></head>
+<body>
+  <h1>Book a study room</h1>
+  <label>Seats needed <input id="seats" type="number" min="1" value="1"></label>
+  <ul id="rooms"></ul>
+  <form id="book">
+    <input id="member" placeholder="Library card number" required>
+    <input id="start" type="datetime-local" required>
+    <select id="hours"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <button>Book</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    let roomId = null;
+    async function load() {
+      const seats = document.getElementById('seats').value;
+      const rooms = await (await fetch('/api/rooms?seats=' + seats)).json();
+      document.getElementById('rooms').innerHTML = rooms.map((r) => `<li><button data-id="${r.id}">${r.name} (${r.seats} seats)</button></li>`).join('');
+    }
+    document.getElementById('rooms').addEventListener('click', (e) => { roomId = e.target.dataset.id; });
+    document.getElementById('seats').addEventListener('change', load);
+    document.getElementById('book').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = { roomId, member: document.getElementById('member').value, start: Date.parse(document.getElementById('start').value), hours: Number(document.getElementById('hours').value) };
+      const r = await fetch('/api/bookings', { method: 'POST', body: JSON.stringify(body) });
+      document.getElementById('msg').textContent = r.ok ? 'Booked! A confirmation email is on its way.' : 'Could not book: ' + (await r.json()).error;
+    });
+    load();
+  </script>
+</body>
+</html>

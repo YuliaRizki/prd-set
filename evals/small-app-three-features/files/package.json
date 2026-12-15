@@ -1,0 +1,10 @@
+{
+  "name": "shelf-rooms",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Study room booking for a small library",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

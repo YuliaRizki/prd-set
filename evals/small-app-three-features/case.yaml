@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: small-app-three-features
+expected_outcome: |
+  docs/prd exists with CONVENTIONS.md, 00 to 05, three feature files and a build-status.json;
+  node docs/prd/tools/build-index.mjs --check prints OK; docs/prd/prd.html exists and shows the
+  summary, release plan, tracker and the three features; the cancellation cut-off is a DEC with a
+  recommended default, not an invented number.
+context:
+  scaffold_script: place-files.sh
